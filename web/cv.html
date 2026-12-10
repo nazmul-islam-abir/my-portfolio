@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md. Nazmul Islam Abir — Flutter Developer | CV</title>
+  <meta name="description" content="CV of Md. Nazmul Islam Abir — Flutter Developer based in Dhaka, Bangladesh." />
+  <meta name="author" content="Md. Nazmul Islam Abir" />
+
+  <!-- Google Fonts: Poppins (matches the Flutter portfolio app) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0f1115;
+      --bg-soft: #161922;
+      --card: #1b1f2a;
+      --border: #262b38;
+      --text: #e6e8ee;
+      --text-soft: #b6bbc8;
+      --muted: #8b91a3;
+      --accent: #7c5cff;
+      --accent-2: #00d4a8;
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-weight: 400;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-2);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    a:hover { color: #4ee8c4; }
+    a:focus-visible {
+      outline: 2px solid var(--accent-2);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    .page {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    /* ---------- Header ---------- */
+    .header {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      background: linear-gradient(135deg, var(--bg-soft), var(--card));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .header .avatar {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      flex-shrink: 0;
+    }
+    .header .avatar-placeholder {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .header .role {
+      margin: 4px 0 14px;
+      color: var(--accent-2);
+      font-weight: 500;
+      font-size: 16px;
+    }
+    .header .location {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 14px;
+    }
+    .contact-row a, .contact-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-soft);
+    }
+    .contact-row a:hover { color: var(--accent-2); }
+
+    /* ---------- Sections ---------- */
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    section h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      border-left: 4px solid var(--accent-2);
+      padding-left: 10px;
+    }
+
+    /* ---------- Summary ---------- */
+    .summary {
+      color: var(--text-soft);
+      font-size: 15px;
+      margin: 0;
+    }
+
+    /* ---------- Skills ---------- */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px 24px;
+    }
+    .skill-group .label {
+      display: block;
+      font-weight: 600;
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+    .skill-group .value {
+      color: var(--text-soft);
+      font-size: 14px;
+    }
+
+    /* ---------- Projects ---------- */
+    .project {
+      padding: 14px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .project:last-child { border-bottom: none; padding-bottom: 0; }
+    .project:first-child { padding-top: 0; }
+    .project .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .project h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .project .desc {
+      margin: 4px 0 6px;
+      color: var(--text-soft);
+      font-size: 14px;
+    }
+    .project .meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .project .pending {
+      color: #d6a35c;
+      font-style: italic;
+    }
+
+    /* ---------- Education ---------- */
+    .edu-item h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .edu-item .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    /* ---------- Languages ---------- */
+    .lang-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .lang-pill {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 14px;
+      color: var(--text-soft);
+    }
+    .lang-pill strong { color: var(--text); margin-right: 6px; }
+
+    /* ---------- Achievements ---------- */
+    .placeholder {
+      color: var(--muted);
+      font-style: italic;
+      font-size: 14px;
+    }
+
+    /* ---------- Footer note ---------- */
+    .note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 16px;
+    }
+
+    /* ---------- Print styles ---------- */
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+      :root {
+        --bg: #ffffff;
+        --bg-soft: #f6f7fb;
+        --card: #ffffff;
+        --border: #d9dde6;
+        --text: #1a1d24;
+        --text-soft: #3b4150;
+        --muted: #6b7280;
+      }
+      body {
+        background: #fff;
+        font-size: 11pt;
+      }
+      .page { padding: 0; max-width: 100%; }
+      .header, section {
+        box-shadow: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .header {
+        background: var(--bg-soft) !important;
+        border: 1px solid var(--border);
+      }
+      a { color: #1a6c5a !important; text-decoration: underline; }
+      .note { display: none; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 600px) {
+      .header {
+        flex-direction: column;
+        text-align: center;
+        padding: 22px;
+      }
+      .contact-row { justify-content: center; }
+      section { padding: 18px; }
+      .header h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+
+    <!-- ============ HEADER ============ -->
+    <header class="header">
+      <!-- Try to load profile photo; fall back to initials gradient -->
+      <img
+        src="../assets/FB_IMG_1774940215681.png"
+        alt="Md. Nazmul Islam Abir"
+        class="avatar"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <div class="avatar-placeholder" style="display:none;">NA</div>
+
+      <div>
+        <h1>Md. Nazmul Islam Abir</h1>
+        <div class="role">Flutter Developer</div>
+        <div class="location">Dhaka, Bangladesh</div>
+        <div class="contact-row">
+          <a href="mailto:nazmulislam9@gmail.com">
+            <span>Email</span> nazmulislam9@gmail.com
+          </a>
+          <span><span>Phone</span> +880 1771 049656</span>
+          <a href="https://www.linkedin.com/in/nazmul-islam-abir/" target="_blank" rel="noopener noreferrer">
+            <span>LinkedIn</span> /in/nazmul-islam-abir
+          </a>
+          <a href="https://github.com/nazmul-islam-abir" target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span> /nazmul-islam-abir
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ SUMMARY ============ -->
+    <section>
+      <h2>Professional Summary</h2>
+      <p class="summary">
+        Flutter Developer with hands-on experience building production-ready mobile and web
+        applications using Dart, Flutter, and Firebase. Strong foundation in state management
+        (Provider, GetX, Riverpod), REST API integration, and local storage solutions. Passionate
+        about crafting clean UI, smooth user experiences, and maintainable code. Actively
+        contributing to personal and open-source projects while continuously learning modern
+        Flutter patterns and AI integrations.
+      </p>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <span class="label">Languages &amp; Frameworks</span>
+          <span class="value">Dart, Flutter</span>
+        </div>
+        <div class="skill-group">
+          <span class="label">State Management</span>
+          <span class="value">Provider, GetX, Riverpod</span>
+        </div>
+        <div class="skill-group">
+          <span class="label">Backend &amp; APIs</span>
+          <span class="value">Firebase, REST API, WebSocket</span>
+        </div>
+        <div class="skill-group">
+          <span class="label">Local Storage</span>
+          <span class="value">Hive, SharedPreferences</span>
+        </div>
+        <div class="skill-group">
+          <span class="label">Integrations</span>
+          <span class="value">Payment Integration, PDF Generation</span>
+        </div>
+        <div class="skill-group">
+          <span class="label">Tools &amp; Version Control</span>
+          <span class="value">Git, GitHub, Android Studio, VS Code</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section>
+      <h2>Projects</h2>
+
+      <div class="project">
+        <div class="title-row">
+          <h3>1. CodeArena</h3>
+          <a href="https://github.com/nazmul-islam-abir/CodeArena" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
+        </div>
+        <p class="desc">A competitive programming / coding practice platform built with Flutter.</p>
+      </div>
+
+      <div class="project">
+        <div class="title-row">
+          <h3>2. PUC Brain Flutter</h3>
+          <a href="https://github.com/nazmul-islam-abir/puc-brain-flutter" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
+        </div>
+        <p class="desc">An AI-assisted Flutter application (PUC Brain) built with Flutter.</p>
+      </div>
+
+      <div class="project">
+        <div class="title-row">
+          <h3>3. AI Projects</h3>
+          <a href="https://github.com/nazmul-islam-abir/AI-Projects/tree/main/AI" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
+        </div>
+        <p class="desc">A collection of AI-driven projects and experiments.</p>
+      </div>
+
+      <div class="project">
+        <div class="title-row">
+          <h3>4. Local Service Booking</h3>
+          <span class="pending">repository link pending</span>
+        </div>
+        <p class="desc">A service booking platform built with FlutterFlow + Firebase for local services and appointments.</p>
+      </div>
+
+      <div class="project">
+        <div class="title-row">
+          <h3>5. RPS-POS System</h3>
+          <span class="pending">repository link pending</span>
+        </div>
+        <p class="desc">A Point-of-Sale (POS) system tailored for retail operations, built with Flutter.</p>
+      </div>
+
+      <div class="project">
+        <div class="title-row">
+          <h3>6. Spaciko</h3>
+          <span class="pending">repository link pending</span>
+        </div>
+        <p class="desc">A space-themed Flutter application — UI/UX-focused.</p>
+      </div>
+
+      <div class="project">
+        <div class="title-row">
+          <h3>7. Quiz Game</h3>
+          <span class="pending">repository link pending</span>
+        </div>
+        <p class="desc">An interactive quiz game built with Flutter — gamified learning experience.</p>
+      </div>
+
+      <div class="project">
+        <div class="title-row">
+          <h3>8. Fruit Match Game</h3>
+          <span class="pending">repository link pending</span>
+        </div>
+        <p class="desc">A fruit-matching casual game built with Flutter — fun interactive gameplay.</p>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section>
+      <h2>Education</h2>
+      <div class="edu-item">
+        <h3>Daffodil International University</h3>
+        <div class="meta">Bachelor of Science in Computer Science &amp; Engineering &middot; Graduated 2022</div>
+      </div>
+    </section>
+
+    <!-- ============ LANGUAGES ============ -->
+    <section>
+      <h2>Languages</h2>
+      <div class="lang-row">
+        <div class="lang-pill"><strong>Bangla</strong>Native</div>
+        <div class="lang-pill"><strong>English</strong>Conversational</div>
+      </div>
+    </section>
+
+    <!-- ============ ACHIEVEMENTS ============ -->
+    <section>
+      <h2>Achievements &amp; Certifications</h2>
+      <p class="placeholder">
+        To be added: Champion certificates for Project Showcasing and UI/UX — files pending.
+      </p>
+    </section>
+
+    <p class="note">A Markdown version of this CV is available at <code>CV.md</code> in the repository root.</p>
+  </main>
+</body>
+</html>
